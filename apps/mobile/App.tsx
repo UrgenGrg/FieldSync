@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
-  SafeAreaView,
-  StatusBar as RNStatusBar,
   StyleSheet,
   Switch,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import NetInfo from "@react-native-community/netinfo";
 import type { SQLiteDatabase } from "expo-sqlite";
@@ -324,16 +322,21 @@ export default function App() {
 
   if (!db) {
     return (
-      <SafeAreaView style={styles.loadingRoot}>
-        <ActivityIndicator size="large" color="#1D4ED8" />
-        <Text style={styles.loadingText}>Opening local SQLite database…</Text>
-        {errorMessage && <Text style={styles.errorBannerText}>{errorMessage}</Text>}
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.loadingRoot}>
+          <ActivityIndicator size="large" color="#1D4ED8" />
+          <Text style={styles.loadingText}>Opening local SQLite database…</Text>
+          {errorMessage && (
+            <Text style={styles.errorBannerText}>{errorMessage}</Text>
+          )}
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
   return (
-    <SafeAreaView style={styles.root}>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.root} edges={["top", "left", "right", "bottom"]}>
       <StatusBar style="dark" />
 
       {/* Top Header & Offline Toggle */}
@@ -536,7 +539,8 @@ export default function App() {
           />
         )}
       </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
@@ -544,7 +548,6 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: "#F1F5F9",
-    paddingTop: Platform.OS === "android" ? (RNStatusBar.currentHeight ?? 24) : 0,
   },
   loadingRoot: {
     flex: 1,

@@ -33,7 +33,7 @@ export function OutboxScreen({
     >
       {/* Outbox Queue Section */}
       <View style={styles.sectionHeader}>
-        <View>
+        <View style={styles.sectionHeaderText}>
           <Text style={styles.sectionTitle}>
             Outbox Queue ({outboxItems.length})
           </Text>
@@ -233,6 +233,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     gap: 10,
   },
+  sectionHeaderText: { flex: 1 },
   sectionTitle: { fontSize: 16, fontWeight: "700", color: "#0F172A" },
   sectionSub: { fontSize: 12, color: "#475569" },
   actionBtn: {

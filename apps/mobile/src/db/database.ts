@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import * as SQLite from "expo-sqlite";
 import type { SQLiteDatabase } from "expo-sqlite";
 
@@ -13,7 +14,10 @@ export type SqliteDb = Pick<
 export const DEFAULT_DB_NAME = "fieldsync_n1.db";
 export const DEFAULT_ENUMERATOR_ID = "enum-sita";
 export const DEFAULT_API_BASE_URL = (
-  process.env.EXPO_PUBLIC_API_BASE_URL?.trim() || "http://localhost:3001"
+  process.env.EXPO_PUBLIC_API_BASE_URL?.trim() ||
+  (Platform.OS === "android"
+    ? "http://10.0.2.2:3001"
+    : "http://localhost:3001")
 ).replace(/\/+$/, "");
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
